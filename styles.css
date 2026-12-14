@@ -1,0 +1,899 @@
+/* ==========================================================================
+   🌸 RULETA KAWAII DE DULCES - ESTILOS PASTEL 🌸
+   ========================================================================== */
+
+:root {
+  --bg-exact: #ffeff3;
+
+  --pastel-pink: #ffc4d6;
+  --pastel-pink-deep: #ff8fab;
+  --pastel-rose: #d95d89;
+  --pastel-peach: #ffd8be;
+  --pastel-mint: #c6efd3;
+  --pastel-lavender: #dfd1fb;
+  --pastel-sky: #cdeaff;
+  --pastel-butter: #fff0b8;
+
+  --ink-brown: #5e4352;
+  --ink-soft: #876979;
+  --card-white: rgba(255, 255, 255, 0.90);
+  --card-border: rgba(255, 183, 197, 0.72);
+
+  --shadow-soft: 0 12px 32px rgba(219, 148, 175, 0.20);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Quicksand', 'Fredoka', 'Segoe UI', sans-serif;
+  color: var(--ink-brown);
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg-exact);
+  position: relative;
+}
+
+/* Lienzos de pétalos y destellos */
+#ambientCanvas,
+#sparkleCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
+#ambientCanvas {
+  z-index: 1;
+}
+
+#sparkleCanvas {
+  z-index: 120;
+}
+
+/* ==========================================================================
+   FAROLILLOS ORIENTALES PASTEL COLGANTES FIJOS (6 EN TOTAL)
+   ========================================================================== */
+.lanterns-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2vw;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.lanterns-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.lantern {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lantern-cord {
+  width: 2.5px;
+  height: 16px;
+  background: #e5b89b;
+}
+
+.lantern-cap {
+  width: 24px;
+  height: 5px;
+  background: #f3c87d;
+  border-radius: 4px;
+  border: 1.5px solid #fff;
+}
+
+.lantern-body {
+  width: 46px;
+  height: 52px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: rgba(110, 68, 88, 0.78);
+  border: 2.5px solid #fffdf9;
+  box-shadow: 0 8px 20px rgba(244, 165, 192, 0.30), inset 0 -6px 12px rgba(255, 255, 255, 0.55);
+}
+
+.lantern-pink .lantern-body {
+  background: linear-gradient(180deg, #ffd1df 0%, #ffb5cb 100%);
+}
+.lantern-mint .lantern-body {
+  background: linear-gradient(180deg, #d3f5de 0%, #b5e8c6 100%);
+}
+.lantern-lavender .lantern-body {
+  background: linear-gradient(180deg, #e7dcff 0%, #d3c1fb 100%);
+}
+.lantern-peach .lantern-body {
+  background: linear-gradient(180deg, #ffe5ce 0%, #ffd0ae 100%);
+}
+.lantern-sky .lantern-body {
+  background: linear-gradient(180deg, #d8eeff 0%, #bae0ff 100%);
+}
+.lantern-butter .lantern-body {
+  background: linear-gradient(180deg, #fff5c8 0%, #ffe699 100%);
+}
+
+.lantern-tassel {
+  width: 6px;
+  height: 16px;
+  background: linear-gradient(180deg, #f6c96a, #ff9ebb);
+  border-radius: 0 0 5px 5px;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--card-white);
+  border: 2px solid var(--card-border);
+  border-radius: 999px;
+  padding: 9px 20px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink-brown);
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(220, 155, 180, 0.16);
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.pill-btn:hover {
+  background: #fff4f8;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(220, 155, 180, 0.28);
+}
+
+/* ==========================================================================
+   ESCENARIO PRINCIPAL Y TÍTULO
+   ========================================================================== */
+.main-stage {
+  position: relative;
+  z-index: 10;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 18px 18px 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title-block {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.oriental-subtitle {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--pastel-rose);
+  text-transform: uppercase;
+}
+
+.main-title {
+  margin: 4px 0 8px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  color: #6b455b;
+  text-shadow: 0 3px 0 #ffdce8, 0 6px 18px rgba(255, 165, 195, 0.30);
+}
+
+.status-banner {
+  margin: 0 auto;
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px solid rgba(255, 188, 208, 0.8);
+  border-radius: 999px;
+  padding: 7px 22px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink-brown);
+  box-shadow: 0 4px 15px rgba(232, 168, 192, 0.16);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+body.is-spinning .status-banner {
+  background: linear-gradient(90deg, #ffe2ed, #fff4d2, #dcf7e6, #eae2ff);
+  border-color: #ff9ebb;
+  box-shadow: 0 6px 22px rgba(255, 152, 187, 0.42);
+}
+
+/* ==========================================================================
+   ARENA DE LA RULETA Y MUÑEQUITOS ANIMADOS CON GLOBITOS DE DIÁLOGO
+   ========================================================================== */
+.festival-arena {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 215px minmax(300px, 470px) 215px;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 6px;
+}
+
+.dancers-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+}
+
+/* Animalitos flotando directo sobre el fondo (sin tarjeta/cuadro alrededor) */
+.dancer-card {
+  position: relative;
+  width: 196px;
+  padding: 4px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+/* Globito de diálogo estilo kawaii rosado igual a las imágenes de referencia */
+.speech-bubble {
+  position: relative;
+  background: #ffffff;
+  border: 2.5px solid #ff87ab;
+  border-radius: 999px;
+  padding: 6px 15px;
+  margin-bottom: 8px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ff5b8d;
+  white-space: nowrap;
+  box-shadow: 0 5px 14px rgba(255, 140, 178, 0.22);
+  animation: bubbleFloat 2.8s ease-in-out infinite;
+  z-index: 6;
+}
+
+.speech-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 9px solid #ff87ab;
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -5.5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 7px solid #ffffff;
+}
+
+.mini-bubble {
+  font-size: 0.84rem;
+  padding: 4px 11px;
+  margin-bottom: 4px;
+}
+
+@keyframes bubbleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+body.is-spinning .speech-bubble {
+  border-color: #ff6b98;
+  color: #ff4781;
+  box-shadow: 0 6px 18px rgba(255, 115, 158, 0.34);
+  animation: bubbleBounce 0.55s ease-in-out infinite alternate;
+}
+
+@keyframes bubbleBounce {
+  from {
+    transform: translateY(0px) scale(1);
+  }
+  to {
+    transform: translateY(-5px) scale(1.05);
+  }
+}
+
+.character-svg-host {
+  width: 162px;
+  height: 166px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.character-svg-host svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Notas musicales y florecitas que brotan cuando bailan */
+.floating-notes {
+  position: absolute;
+  inset: 20px -8px auto -8px;
+  height: 60px;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 4;
+}
+
+.dance-note {
+  position: absolute;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 1.28rem;
+  pointer-events: none;
+  user-select: none;
+  text-shadow: 0 2px 6px rgba(255, 255, 255, 0.95);
+}
+
+/* ==========================================================================
+   COLUMNA DE LA RULETA
+   ========================================================================== */
+.wheel-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.wheel-pedestal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 22px;
+}
+
+.wheel-pointer-wrap {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 66px;
+  height: 76px;
+  z-index: 25;
+  transform-origin: 50% 18px;
+  pointer-events: none;
+}
+
+.pointer-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.wheel-outer-frame {
+  position: relative;
+  width: min(84vw, 438px);
+  height: min(84vw, 438px);
+  border-radius: 50%;
+  padding: 13px;
+  background: conic-gradient(
+    from 0deg,
+    #ffc8da,
+    #ffe3c2,
+    #fff4c2,
+    #cbf2d8,
+    #cdeaff,
+    #e2d2fe,
+    #ffc8da
+  );
+  box-shadow:
+    0 18px 44px rgba(196, 125, 155, 0.28),
+    0 0 0 7px #fffdf9,
+    0 0 0 11px rgba(255, 185, 206, 0.65),
+    inset 0 0 18px rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+body.is-spinning .wheel-outer-frame {
+  box-shadow:
+    0 18px 50px rgba(255, 140, 180, 0.48),
+    0 0 0 7px #fffdf9,
+    0 0 0 13px #ffaec8,
+    0 0 42px rgba(255, 186, 212, 0.75);
+}
+
+#wheelCanvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: block;
+  box-shadow: inset 0 0 0 4px #fffdf9;
+}
+
+.wheel-center-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  border: 5px solid #fffdf9;
+  background: radial-gradient(circle at 35% 30%, #fff6fa 0%, #ffc2d6 58%, #ff97b7 100%);
+  box-shadow:
+    0 8px 20px rgba(180, 95, 130, 0.36),
+    0 0 0 4px rgba(255, 215, 140, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 20;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 0;
+}
+
+.wheel-center-hub:hover:not(:disabled) {
+  transform: translate(-50%, -50%) scale(1.07);
+  box-shadow:
+    0 10px 26px rgba(220, 105, 148, 0.5),
+    0 0 0 5px #ffe08a;
+}
+
+.wheel-center-hub:disabled {
+  cursor: wait;
+}
+
+.hub-flower {
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+.hub-label {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  color: #6b3851;
+  margin-top: 2px;
+}
+
+.wheel-cloud-base {
+  width: 240px;
+  height: 22px;
+  margin-top: -8px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgba(225, 155, 184, 0.30) 0%, transparent 72%);
+  z-index: 2;
+}
+
+.spin-controls {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 390px;
+}
+
+/* BOTÓN PÍLDORA 3D ROSA CON BORDE BLANCO (EXACTO A LA IMAGEN DEL USUARIO) */
+.spin-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 290px;
+  background: linear-gradient(180deg, #ff96b7 0%, #ff739e 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(176, 52, 95, 0.32);
+  border: 4.5px solid #ffffff;
+  border-radius: 999px;
+  padding: 13px 34px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.24rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow:
+    0 7px 0 #d54c79,
+    0 13px 26px rgba(213, 76, 121, 0.28);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+}
+
+.spin-cta-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 9px 0 #d54c79,
+    0 16px 30px rgba(213, 76, 121, 0.36);
+  filter: brightness(1.03);
+}
+
+.spin-cta-btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow:
+    0 3px 0 #d54c79,
+    0 6px 14px rgba(213, 76, 121, 0.25);
+}
+
+.spin-cta-btn:disabled {
+  cursor: wait;
+  opacity: 0.94;
+}
+
+.cta-sparkle {
+  color: #ffd966;
+  filter: drop-shadow(0 1px 2px rgba(176, 62, 102, 0.35));
+}
+
+.spin-meter-wrap {
+  width: 260px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid #ffc6d9;
+  border-radius: 999px;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+body.is-spinning .spin-meter-wrap {
+  opacity: 1;
+}
+
+.spin-meter-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff9ebb, #ffd180, #9be5b8, #c7b3ff);
+}
+
+/* ==========================================================================
+   MODAL DE CELEBRACIÓN CON IMAGEN REAL EN GRANDE Y MUÑEQUITOS CELEBRANDO
+   ========================================================================== */
+.win-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(94, 58, 79, 0.46);
+  backdrop-filter: blur(7px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.win-modal-backdrop[hidden] {
+  display: none !important;
+}
+
+.win-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 670px;
+  background: radial-gradient(circle at 50% 34%, #fffdf7 0%, #fff2f7 62%, #f6efff 100%);
+  border: 4px solid #fffdf9;
+  outline: 3px solid #ffb5cc;
+  border-radius: 36px;
+  padding: 24px 24px 26px;
+  text-align: center;
+  box-shadow:
+    0 24px 64px rgba(135, 68, 98, 0.42),
+    0 0 50px rgba(255, 194, 218, 0.75);
+  animation: modalPopIn 0.52s cubic-bezier(0.22, 1.28, 0.36, 1) forwards;
+  overflow: visible;
+}
+
+@keyframes modalPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.72) translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-sparkles-ring {
+  position: absolute;
+  inset: -18px;
+  pointer-events: none;
+}
+
+.twinkle {
+  position: absolute;
+  font-size: 1.75rem;
+  color: #ffd166;
+  text-shadow: 0 0 12px #fff, 0 2px 8px rgba(255, 152, 187, 0.75);
+}
+
+.twinkle.t1 { top: 4%; left: 6%; color: #ff9ebb; }
+.twinkle.t2 { top: 2%; right: 8%; color: #ffd166; }
+.twinkle.t3 { top: 44%; left: -8px; color: #b39ddb; }
+.twinkle.t4 { top: 42%; right: -8px; color: #95dfb2; }
+.twinkle.t5 { bottom: 8%; left: 10%; color: #ffd166; }
+.twinkle.t6 { bottom: 6%; right: 10%; color: #ff9ebb; }
+
+.win-ribbon {
+  display: inline-block;
+  background: linear-gradient(90deg, #ff9ebb, #ffb899, #ff9ebb);
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(160, 68, 102, 0.55);
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.95rem, 2.5vw, 1.18rem);
+  padding: 7px 22px;
+  border-radius: 999px;
+  border: 2.5px solid #fff;
+  box-shadow: 0 6px 16px rgba(240, 130, 168, 0.38);
+}
+
+.win-sub-tag {
+  margin: 8px 0 4px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--pastel-rose);
+  letter-spacing: 0.08em;
+}
+
+.win-celebration-stage {
+  display: grid;
+  grid-template-columns: 145px minmax(195px, 248px) 145px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px auto 10px;
+}
+
+.celebrant-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.celebrant-box {
+  width: 140px;
+  height: 148px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.celebrant-box svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.grand-sweet-spotlight {
+  position: relative;
+  width: 230px;
+  height: 230px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spotlight-rays {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 214, 153, 0.34) 0deg 15deg,
+    rgba(255, 190, 214, 0.16) 15deg 30deg
+  );
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 36%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 36%, transparent 72%);
+}
+
+.grand-sweet-illustration {
+  position: relative;
+  width: 196px;
+  height: 196px;
+  z-index: 3;
+  background: #ffffff;
+  border-radius: 30px;
+  padding: 12px;
+  border: 5px solid #fffdf9;
+  box-shadow:
+    0 14px 30px rgba(215, 128, 160, 0.35),
+    0 0 0 3px #ffb9cf;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.grand-sweet-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.win-prize-badge {
+  display: inline-block;
+  background: #fff2c6;
+  border: 2px solid #ffd57e;
+  color: #8c5d2b;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 3px 14px;
+  border-radius: 999px;
+  margin-top: 2px;
+}
+
+.win-sweet-title {
+  margin: 8px 0 10px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1.85rem, 4vw, 2.5rem);
+  color: #663851;
+  text-shadow: 0 2px 0 #ffe0ec;
+}
+
+.win-cheering-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 14px;
+}
+
+.mini-cheer-avatar {
+  width: 96px;
+  height: 98px;
+  overflow: visible;
+}
+
+.mini-cheer-avatar svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.win-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.modal-primary-btn {
+  min-width: 240px;
+  padding: 11px 28px;
+  font-size: 1.08rem;
+}
+
+.modal-secondary-btn {
+  padding: 11px 22px;
+}
+
+/* ==========================================================================
+   DISEÑO RESPONSIVO (MUÑEQUITOS SIEMPRE VISIBLES)
+   ========================================================================== */
+@media (max-width: 1140px) {
+  .lanterns-group {
+    gap: 8px;
+  }
+
+  .lantern-body {
+    width: 36px;
+    height: 42px;
+    font-size: 0.98rem;
+  }
+}
+
+@media (max-width: 1040px) and (min-width: 820px) {
+  .festival-arena {
+    grid-template-columns: 165px minmax(290px, 420px) 165px;
+    gap: 12px;
+  }
+
+  .dancer-card {
+    width: 160px;
+    padding: 4px;
+  }
+
+  .character-svg-host {
+    width: 136px;
+    height: 142px;
+  }
+}
+
+@media (max-width: 819px) {
+  .lanterns-bar {
+    display: none;
+  }
+
+  .festival-arena {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .wheel-column {
+    order: 1;
+  }
+
+  .dancers-left {
+    order: 2;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .dancers-right {
+    order: 3;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .dancer-card {
+    width: 154px;
+  }
+
+  .character-svg-host {
+    width: 130px;
+    height: 138px;
+  }
+}
+
+@media (max-width: 640px) {
+  .win-celebration-stage {
+    grid-template-columns: 96px 168px 96px;
+    gap: 4px;
+  }
+
+  .celebrant-box {
+    width: 96px;
+    height: 112px;
+  }
+
+  .grand-sweet-spotlight {
+    width: 168px;
+    height: 168px;
+  }
+
+  .grand-sweet-illustration {
+    width: 152px;
+    height: 152px;
+    padding: 8px;
+  }
+}

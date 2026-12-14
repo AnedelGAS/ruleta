@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruleta Kawaii de Dulces</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Lienzo de pétalos de fondo y destellos al ganar -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <canvas id="sparkleCanvas" aria-hidden="true"></canvas>
+
+  <!-- 6 Farolillos orientales pastel colgantes fijos (3 a cada lado) -->
+  <div class="lanterns-bar" aria-hidden="true">
+    <div class="lanterns-group">
+      <div class="lantern lantern-pink">
+        <div class="lantern-cord"></div>
+        <div class="lantern-cap"></div>
+        <div class="lantern-body"><span>✿</span></div>
+        <div class="lantern-cap"></div>
+        <div class="lantern-tassel"></div>
+      </div>
+      <div class="lantern lantern-mint">
+        <div class="lantern-cord"></div>
+        <div class="lantern-cap"></div>
+        <div class="lantern-body"><span>♡</span></div>
+        <div class="lantern-cap"></div>
+        <div class="lantern-tassel"></div>
+      </div>
+      <div class="lantern lantern-sky">
+        <div class="lantern-cord"></div>
+        <div class="lantern-cap"></div>
+        <div class="lantern-body"><span>✦</span></div>
+        <div class="lantern-cap"></div>
+        <div class="lantern-tassel"></div>
+      </div>
+    </div>
+
+    <div class="lanterns-group">
+      <div class="lantern lantern-butter">
+        <div class="lantern-cord"></div>
+        <div class="lantern-cap"></div>
+        <div class="lantern-body"><span>❀</span></div>
+        <div class="lantern-cap"></div>
+        <div class="lantern-tassel"></div>
+      </div>
+      <div class="lantern lantern-lavender">
+        <div class="lantern-cord"></div>
+        <div class="lantern-cap"></div>
+        <div class="lantern-body"><span>★</span></div>
+        <div class="lantern-cap"></div>
+        <div class="lantern-tassel"></div>
+      </div>
+      <div class="lantern lantern-peach">
+        <div class="lantern-cord"></div>
+        <div class="lantern-cap"></div>
+        <div class="lantern-body"><span>✿</span></div>
+        <div class="lantern-cap"></div>
+        <div class="lantern-tassel"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Escenario principal -->
+  <main class="main-stage">
+    <div class="title-block">
+      <p class="oriental-subtitle">✦ SIEMPRE GANAS UN DULCE DELICIOSO ✦</p>
+      <h1 class="main-title">Ruleta Kawaii de Dulces</h1>
+      <p class="status-banner" id="statusBanner">
+        ¡Presiona <strong>¡GIRAR RULETA!</strong> y mira a los muñequitos bailar mientras sale tu premio! 🌸
+      </p>
+    </div>
+
+    <!-- Zona central: Muñequitos izquierda + Ruleta + Muñequitos derecha -->
+    <section class="festival-arena" aria-label="Ruleta de dulces y muñequitos animados">
+      <!-- Dúo izquierdo de animalitos kawaii (libres sin cuadros, con globito) -->
+      <div class="dancers-column dancers-left" id="dancersLeft">
+        <div class="dancer-card">
+          <div class="speech-bubble">¡A girar~! 🐾</div>
+          <div class="floating-notes" data-notes="0"></div>
+          <div class="character-svg-host" id="charKitty"></div>
+        </div>
+        <div class="dancer-card">
+          <div class="speech-bubble">¡Qué rico! 🍬</div>
+          <div class="floating-notes" data-notes="1"></div>
+          <div class="character-svg-host" id="charPanda"></div>
+        </div>
+      </div>
+
+      <!-- Contenedor de la Ruleta de 8 opciones -->
+      <div class="wheel-column">
+        <div class="wheel-pedestal">
+          <!-- Indicador / Puntero superior estilo amuleto pastel -->
+          <div class="wheel-pointer-wrap" id="wheelPointer">
+            <svg viewBox="0 0 80 92" class="pointer-svg" aria-hidden="true">
+              <defs>
+                <filter id="pointerShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#d98aa3" flood-opacity="0.45" />
+                </filter>
+              </defs>
+              <g filter="url(#pointerShadow)">
+                <path d="M22 18 C10 6, 6 24, 24 26 Z" fill="#FFB7C5" stroke="#FFF" stroke-width="2.5" />
+                <path d="M58 18 C70 6, 74 24, 56 26 Z" fill="#FFB7C5" stroke="#FFF" stroke-width="2.5" />
+                <path d="M40 86 L18 32 C16 20, 27 12, 40 12 C53 12, 64 20, 62 32 Z" fill="#FF8FAB" stroke="#FFFDF9" stroke-width="4" stroke-linejoin="round" />
+                <path d="M40 75 L25 34 C24 26, 31 20, 40 20 C49 20, 56 26, 55 34 Z" fill="#FFE3EC" />
+                <circle cx="40" cy="34" r="10" fill="#FFFDF9" />
+                <circle cx="40" cy="34" r="5" fill="#FFD166" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Aro exterior decorativo pastel -->
+          <div class="wheel-outer-frame" id="wheelOuterFrame">
+            <canvas id="wheelCanvas" width="680" height="680" aria-label="Ruleta de ocho dulces"></canvas>
+
+            <!-- Botón central de flor -->
+            <button type="button" id="centerSpinBtn" class="wheel-center-hub" aria-label="Girar la ruleta">
+              <span class="hub-flower">🌸</span>
+              <span class="hub-label">GIRAR</span>
+            </button>
+          </div>
+
+          <div class="wheel-cloud-base" aria-hidden="true"></div>
+        </div>
+
+        <!-- Botón principal estilo píldora 3D kawaii -->
+        <div class="spin-controls">
+          <button type="button" id="mainSpinBtn" class="spin-cta-btn">
+            <span class="cta-sparkle">✨</span>
+            <span id="spinBtnLabel">¡GIRAR RULETA!</span>
+            <span class="cta-sparkle">✨</span>
+          </button>
+          <div class="spin-meter-wrap" id="spinMeterWrap" aria-hidden="true">
+            <div class="spin-meter-bar" id="spinMeterBar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dúo derecho de animalitos kawaii (libres sin cuadros, con globito) -->
+      <div class="dancers-column dancers-right" id="dancersRight">
+        <div class="dancer-card">
+          <div class="speech-bubble">¡Mucho Éxito! 🍭</div>
+          <div class="floating-notes" data-notes="2"></div>
+          <div class="character-svg-host" id="charBunny"></div>
+        </div>
+        <div class="dancer-card">
+          <div class="speech-bubble">¡Éxito! ✨</div>
+          <div class="floating-notes" data-notes="3"></div>
+          <div class="character-svg-host" id="charShiba"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DE CELEBRACIÓN AL GANAR -->
+  <div class="win-modal-backdrop" id="winModal" role="dialog" aria-modal="true" aria-labelledby="winSweetTitle" hidden>
+    <div class="win-modal-card" id="winModalCard">
+      <div class="modal-sparkles-ring" aria-hidden="true">
+        <span class="twinkle t1">✦</span>
+        <span class="twinkle t2">★</span>
+        <span class="twinkle t3">✦</span>
+        <span class="twinkle t4">✿</span>
+        <span class="twinkle t5">✦</span>
+        <span class="twinkle t6">★</span>
+      </div>
+
+      <div class="win-ribbon">🎉 ¡FELICIDADES, GANASTE UN DULCE! 🎉</div>
+      <p class="win-sub-tag">✦ ¡PREMIO ASEGURADO PARA TI! ✦</p>
+
+      <!-- Escenario grande del dulce ganador (foto real) + muñequitos celebrando libres -->
+      <div class="win-celebration-stage">
+        <div class="celebrant-wrap">
+          <div class="speech-bubble mini-bubble">¡Ganaste! 🎉</div>
+          <div class="celebrant-box celebrant-left" id="winCharLeft" aria-hidden="true"></div>
+        </div>
+
+        <div class="grand-sweet-spotlight">
+          <div class="spotlight-rays" aria-hidden="true"></div>
+          <div class="grand-sweet-illustration" id="winSweetIllustration"></div>
+        </div>
+
+        <div class="celebrant-wrap">
+          <div class="speech-bubble mini-bubble">¡Disfrútalo! 🍬</div>
+          <div class="celebrant-box celebrant-right" id="winCharRight" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Nombre del dulce en grandecito -->
+      <div class="win-prize-badge" id="winSweetBadge">¡Dulce Ganador!</div>
+      <h2 class="win-sweet-title" id="winSweetTitle">Paleta Coronado</h2>
+
+      <!-- Fila extra con más muñequitos celebrando libres (sin círculos ni cuadros) -->
+      <div class="win-cheering-row" id="winCheeringRow" aria-hidden="true"></div>
+
+      <div class="win-modal-actions">
+        <button type="button" id="spinAgainBtn" class="spin-cta-btn modal-primary-btn">
+          <span>✨</span> ¡GIRAR OTRA VEZ! <span>✨</span>
+        </button>
+        <button type="button" id="closeWinModalBtn" class="pill-btn modal-secondary-btn">
+          Ver la ruleta
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
